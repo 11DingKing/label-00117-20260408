@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mllm-backend
+    ports:
+      - "8088:8000"
+    volumes:
+      - ./backend:/app
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      - mllm-data:/app/data
+      - mllm-outputs:/app/outputs
+      - mllm-logs:/app/logs
+    environment:
+      - HF_HOME=/root/.cache/huggingface
+      - TRANSFORMERS_CACHE=/root/.cache/huggingface/transformers
+      - HF_ENDPOINT=https://hf-mirror.com
+      - PYTHONPATH=/app
+    # GPU 配置（仅 Linux + NVIDIA GPU 环境启用）
+    # 如需使用 GPU，取消下面注释：
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mllm-data:
+  mllm-outputs:
+  mllm-logs:
+
+networks:
+  default:
+    name: mllm-network

@@ -1,0 +1,63 @@
+# LoRA 微调配置文件 (4-bit 量化版本)
+# 适用于 8GB 显存的 GPU
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2-VL-2B-Instruct"
+  trust_remote_code: true
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+  # 启用 4-bit 量化以降低显存需求
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+
+# LoRA 配置
+lora:
+  r: 32                          # 降低 rank 以减少显存
+  lora_alpha: 64                 # LoRA alpha
+  lora_dropout: 0.05             # Dropout
+  target_modules:                # 目标模块
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# 训练配置
+training:
+  output_dir: "./outputs/lora_qwen2vl_4bit"
+  num_train_epochs: 3
+  per_device_train_batch_size: 1   # 降低 batch size
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16  # 增加梯度累积
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+  save_total_limit: 2
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  dataloader_num_workers: 2
+  remove_unused_columns: false
+  report_to: "none"               # 禁用 wandb 以简化配置
+
+# 数据配置
+data:
+  train_file: "./data/processed/train.json"
+  eval_file: "./data/processed/eval.json"
+  max_length: 1024                # 降低序列长度以减少显存
+  image_size: 336                 # 降低图像尺寸
+
+# 其他配置
+seed: 42
+use_flash_attention: false

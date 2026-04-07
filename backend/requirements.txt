@@ -1,0 +1,67 @@
+# Core ML Libraries
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
+
+# Transformers & Model Libraries
+transformers>=4.40.0
+accelerate>=0.28.0
+peft>=0.10.0
+safetensors>=0.4.0
+
+# Reinforcement Learning
+trl>=0.8.0
+
+# Dataset & Data Processing
+datasets>=2.18.0
+pillow>=10.0.0
+opencv-python>=4.9.0
+av>=11.0.0
+
+# Experiment Tracking
+wandb>=0.16.0
+tensorboard>=2.16.0
+
+# Utilities
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+scikit-learn>=1.4.0
+tqdm>=4.66.0
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+
+# Jupyter
+jupyterlab>=4.1.0
+ipywidgets>=8.1.0
+
+# Evaluation
+rouge-score>=0.1.2
+nltk>=3.8.0
+sacrebleu>=2.4.0
+
+# API & Serving
+fastapi>=0.110.0
+uvicorn>=0.29.0
+gradio>=4.20.0
+
+# Qwen specific
+qwen-vl-utils>=0.0.2
+
+# Testing
+pytest>=8.0.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.23.0
+
+# ==================== 平台特定依赖 ====================
+# 以下依赖需要 NVIDIA GPU + CUDA 环境
+# 在 macOS 或无 GPU 环境下请勿安装
+
+# 量化支持 (仅 Linux + NVIDIA GPU)
+# pip install bitsandbytes>=0.43.0
+
+# 分布式训练 (仅 Linux + NVIDIA GPU)
+# pip install deepspeed>=0.14.0
+
+# Flash Attention (仅支持 Ampere+ 架构 GPU)
+# pip install flash-attn>=2.5.0

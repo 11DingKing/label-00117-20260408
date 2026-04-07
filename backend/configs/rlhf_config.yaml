@@ -1,0 +1,60 @@
+# RLHF/DPO 训练配置文件
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2-VL-2B-Instruct"
+  trust_remote_code: true
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+
+# DPO 配置
+dpo:
+  beta: 0.1                      # DPO temperature
+  loss_type: "sigmoid"           # sigmoid, hinge, ipo
+  label_smoothing: 0.0
+  
+# PPO 配置 (可选)
+ppo:
+  learning_rate: 1.0e-5
+  batch_size: 4
+  mini_batch_size: 1
+  gradient_accumulation_steps: 4
+  ppo_epochs: 4
+  max_grad_norm: 1.0
+  target_kl: 0.1
+  init_kl_coef: 0.2
+  adap_kl_ctrl: true
+
+# 奖励模型配置
+reward_model:
+  name: "Qwen/Qwen2-VL-2B-Instruct"  # 可以使用相同模型或专门的奖励模型
+  
+# 训练配置
+training:
+  output_dir: "./outputs/rlhf_qwen2vl"
+  num_train_epochs: 1
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 5.0e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_steps: 200
+  eval_steps: 200
+  save_total_limit: 2
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  report_to: "wandb"
+
+# 数据配置
+data:
+  train_file: "./data/processed/preference_train.json"
+  eval_file: "./data/processed/preference_eval.json"
+  max_length: 2048
+  max_prompt_length: 1024
+
+# 其他配置
+seed: 42

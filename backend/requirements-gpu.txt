@@ -1,0 +1,12 @@
+# GPU 特定依赖 (Linux + NVIDIA CUDA)
+# 在安装基础依赖后运行: pip install -r requirements-gpu.txt
+
+# 量化支持 (4-bit/8-bit 量化，节省显存)
+bitsandbytes>=0.43.0
+
+# 分布式训练 (多卡/多机训练)
+deepspeed>=0.14.0
+
+# Flash Attention 2 (加速注意力计算，需要 Ampere+ 架构)
+# 安装前请确保 CUDA 版本兼容
+# flash-attn>=2.5.0

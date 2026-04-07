@@ -1,0 +1,44 @@
+# 全量微调配置文件
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2-VL-2B-Instruct"
+  trust_remote_code: true
+  torch_dtype: "bfloat16"
+  device_map: "auto"
+
+# 训练配置
+training:
+  output_dir: "./outputs/full_finetune_qwen2vl"
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+  save_total_limit: 2
+  fp16: false
+  bf16: true
+  gradient_checkpointing: true
+  dataloader_num_workers: 4
+  remove_unused_columns: false
+  report_to: "wandb"
+  
+  # DeepSpeed 配置
+  deepspeed: "./configs/deepspeed_config.json"
+
+# 数据配置
+data:
+  train_file: "./data/processed/train.json"
+  eval_file: "./data/processed/eval.json"
+  max_length: 2048
+  image_size: 448
+
+# 其他配置
+seed: 42
+use_flash_attention: false

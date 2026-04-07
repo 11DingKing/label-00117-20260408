@@ -1,0 +1,28 @@
+[
+  {
+    "image": "sample_image.jpg",
+    "conversations": [
+      {
+        "role": "user",
+        "content": "请描述这张图片中的内容。"
+      },
+      {
+        "role": "assistant",
+        "content": "这是一张示例图片，展示了一个美丽的自然风景。图片中可以看到蓝天白云，远处有连绵的山脉，近处是一片绿色的草地。整体画面给人一种宁静祥和的感觉。"
+      }
+    ]
+  },
+  {
+    "image": "sample_image2.jpg",
+    "conversations": [
+      {
+        "role": "user",
+        "content": "图片中有什么物体？"
+      },
+      {
+        "role": "assistant",
+        "content": "图片中主要包含以下物体：一棵大树、几朵白云、一条小溪和一些野花。这些元素共同构成了一幅田园风光的画面。"
+      }
+    ]
+  }
+]
